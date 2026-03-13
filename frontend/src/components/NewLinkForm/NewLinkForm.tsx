@@ -32,20 +32,20 @@ const NewLinkForm:React.FC<Props> = ({onSendUrl}) => {
   }
 
   return (
-    <Box sx={{margin: '20px auto'}}>
+    <Box sx={{margin: '100px auto 40px auto'}}>
       <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: "space-between",
+          justifyContent: "center",
           mb: 3
         }}
       >
         <Typography
-          variant="h4"
-          sx={{textAlign: 'center'}}
+          variant="h2"
+          sx={{textAlign: 'center',mb: 4}}
         >
-          New message
+          Shorten your link!
         </Typography>
       </Box>
 
@@ -59,6 +59,7 @@ const NewLinkForm:React.FC<Props> = ({onSendUrl}) => {
         >
           <Grid>
             <TextField
+              sx={{width:'100%', mb: 5}}
               id="url"
               label="Url"
               value={url}
@@ -66,8 +67,9 @@ const NewLinkForm:React.FC<Props> = ({onSendUrl}) => {
             />
           </Grid>
 
-          <Grid>
+          <Grid sx={{mx: "auto"}}>
             <Button
+              sx={{padding: "15px 40px"}}
               disabled={loading}
               loading={loading}
               loadingPosition="end"

@@ -1,5 +1,6 @@
 import axios from "axios";
+import {URL_DEFAULT} from "./constants.ts";
 
 export const axiosApi = axios.create({
-  baseURL: "localhost:8000",
+  baseURL: URL_DEFAULT,
 })
