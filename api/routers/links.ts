@@ -5,9 +5,6 @@ const linksRouter = express.Router();
 
 linksRouter.get("/:shortUrl", async (req, res) => {
   const shortUrl = req.params.shortUrl;
-  if (!shortUrl) {
-    return res.status(400).send({error: "Need a shortUrl"});
-  }
 
   try {
     const link = await Link.findOne({shortUrl: shortUrl});
@@ -15,7 +12,6 @@ linksRouter.get("/:shortUrl", async (req, res) => {
     if(!link) {
       return res.status(404).send({error: "Link not found"});
     }
-
 
     res.status(301).redirect(link.originalUrl);
   } catch (err) {
